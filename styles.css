@@ -1,0 +1,651 @@
+:root {
+  --paper-0: #11151d;
+  --paper-1: #171d28;
+  --paper-2: #1f2733;
+  --ink-0: #e4ddd1;
+  --ink-1: #c0b7a8;
+  --ink-soft: #a89f92;
+  --line: rgba(196, 183, 164, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+  font-weight: 400;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Courier Prime", "Courier New", Courier, monospace;
+  color: var(--ink-0);
+  background: radial-gradient(circle at 50% 27%, rgba(103, 123, 152, 0.22), transparent 42%),
+    radial-gradient(circle at 50% 17%, rgba(189, 199, 216, 0.12), transparent 26%),
+    linear-gradient(180deg, var(--paper-0), var(--paper-1));
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.sky {
+  position: fixed;
+  inset: -18vmax;
+  pointer-events: none;
+  background: radial-gradient(circle at 24% 24%, rgba(74, 92, 116, 0.2), transparent 44%),
+    radial-gradient(circle at 78% 74%, rgba(58, 72, 92, 0.17), transparent 46%);
+  opacity: 0.46;
+  z-index: 0;
+}
+
+.sky::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  width: 2.1px;
+  height: 2.1px;
+  border-radius: 50%;
+  background: rgba(236, 240, 247, 0.44);
+  pointer-events: none;
+  box-shadow:
+    7vw 16vh 0 0 rgba(226, 232, 242, 0.4),
+    14vw 62vh 0 0 rgba(231, 236, 244, 0.34),
+    22vw 34vh 0 0 rgba(219, 227, 239, 0.42),
+    30vw 78vh 0 0 rgba(231, 236, 244, 0.36),
+    38vw 21vh 0 0 rgba(223, 230, 241, 0.4),
+    45vw 54vh 0 0 rgba(218, 226, 238, 0.32),
+    52vw 14vh 0 0 rgba(233, 238, 246, 0.4),
+    59vw 67vh 0 0 rgba(223, 230, 241, 0.34),
+    67vw 29vh 0 0 rgba(231, 236, 244, 0.38),
+    74vw 83vh 0 0 rgba(218, 226, 238, 0.32),
+    81vw 17vh 0 0 rgba(224, 231, 242, 0.4),
+    88vw 58vh 0 0 rgba(233, 238, 246, 0.36),
+    10vw 42vh 0 0 rgba(223, 230, 241, 0.4),
+    26vw 9vh 0 0 rgba(231, 236, 244, 0.36),
+    33vw 49vh 0 0 rgba(218, 226, 238, 0.4),
+    49vw 88vh 0 0 rgba(233, 238, 246, 0.31),
+    63vw 6vh 0 0 rgba(223, 230, 241, 0.36),
+    71vw 46vh 0 0 rgba(231, 236, 244, 0.32),
+    84vw 35vh 0 0 rgba(218, 226, 238, 0.38),
+    92vw 12vh 0 0 rgba(233, 238, 246, 0.36);
+}
+
+.ritual {
+  width: min(92vw, 780px);
+  text-align: center;
+  padding: 1.4rem 1.4rem 2.2rem;
+  position: relative;
+  z-index: 2;
+  margin: 0 auto;
+}
+
+.star-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 520ms ease;
+  z-index: 0;
+  filter: contrast(1.02);
+}
+
+.ritual > *:not(.star-map) {
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  position: absolute;
+  top: 0.35rem;
+  left: 0.55rem;
+  width: auto;
+  text-align: left;
+  margin: 0;
+  opacity: 0.78;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Cormorant Garamond", "Garamond", "Times New Roman", serif;
+  font-weight: 500;
+  font-size: clamp(0.76rem, 1.35vw, 0.9rem);
+  letter-spacing: 0.085em;
+  line-height: 1.1;
+  max-width: none;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  margin: 0.04rem 0 0;
+  color: rgba(190, 180, 164, 0.48);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+}
+
+.sky-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(170px, 1fr));
+  gap: 1.45rem 1.6rem;
+  align-items: start;
+  width: min(92%, 700px);
+  margin: 0 auto 2.6rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.78rem;
+  color: rgba(194, 183, 164, 0.84);
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  font-variant-caps: all-small-caps;
+  text-transform: none;
+  width: 100%;
+}
+
+select {
+  appearance: none;
+  border: none;
+  border-bottom: 1px solid rgba(194, 183, 164, 0.24);
+  background: transparent;
+  color: rgba(230, 220, 203, 0.94);
+  font: inherit;
+  font-size: 1.06rem;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+  padding: 0.35rem 0.6rem 0.42rem 0.15rem;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  min-height: 2.15rem;
+}
+
+input[type="range"] {
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 0.8px;
+  background: var(--line);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 0.8px;
+  background: var(--line);
+  border: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5.6px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 188, 169, 0.55);
+  background: rgba(229, 220, 205, 0.84);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 188, 169, 0.55);
+  background: rgba(229, 220, 205, 0.84);
+}
+
+input[type="range"]:focus {
+  outline: none;
+}
+
+select:focus {
+  outline: none;
+  border-bottom-color: rgba(229, 216, 196, 0.6);
+}
+
+.moon-field {
+  min-width: 0;
+  justify-content: flex-start;
+}
+
+.mood-field {
+  min-width: 0;
+}
+
+.moon-canvas {
+  display: grid;
+  place-items: center;
+  margin: -0.25rem 0 1.95rem;
+  transition: transform 680ms cubic-bezier(0.22, 0.61, 0.36, 1), margin 680ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.moon-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 2.15rem;
+  padding-top: 0.08rem;
+}
+
+.moon-preview {
+  width: clamp(176px, 39vw, 318px);
+  height: auto;
+  display: block;
+  transform-origin: center;
+  transform: rotate(-2deg);
+  filter: drop-shadow(0 0 34px var(--moon-glow, rgba(214, 224, 241, 0.1)));
+  will-change: transform, opacity;
+  animation: moonBreath 24s ease-in-out infinite;
+}
+
+.moon-shadow {
+  transition: transform 700ms ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.moon-preview.is-shifting {
+  animation: moonBreath 24s ease-in-out infinite, moonShift 760ms ease;
+}
+
+.moon-name {
+  min-height: 1.35em;
+  text-transform: none;
+  letter-spacing: 0.015em;
+  font-size: 1.08rem;
+  line-height: 1.25;
+  color: rgba(221, 211, 194, 0.9);
+}
+
+.analysis-panel {
+  display: grid;
+  place-items: center;
+  gap: 0.85rem;
+  margin: -0.3rem 0 2rem;
+  transition: opacity 520ms ease;
+}
+
+.analyze-moon {
+  border: none;
+  background: transparent;
+  color: var(--ink-0);
+  font: inherit;
+  font-size: 1.28rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.86;
+  min-width: 2.3rem;
+  min-height: 2.3rem;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.analyze-moon:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.analyze-moon:disabled {
+  cursor: default;
+  opacity: 0.45;
+  transform: none;
+}
+
+.analysis-status {
+  margin: 0;
+  min-height: 1.1em;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  letter-spacing: 0.01em;
+}
+
+.song-label {
+  margin: 0 0 0.8rem;
+  color: var(--ink-1);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.song-label:empty {
+  display: none;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 5.3vw, 2.8rem);
+  font-weight: 300;
+}
+
+.descriptor {
+  margin: 0.8rem auto 0;
+  max-width: 45ch;
+  color: var(--ink-1);
+  font-size: clamp(0.95rem, 2.8vw, 1.15rem);
+  line-height: 1.5;
+}
+
+.song-meta {
+  margin: 0.55rem 0 0;
+  color: rgba(189, 179, 163, 0.9);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.song-embed {
+  margin: 1rem auto 0;
+  width: min(100%, 520px);
+}
+
+.song-embed iframe {
+  width: 100%;
+  height: 352px;
+  border: 0;
+  border-radius: 12px;
+  display: block;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 560ms ease, transform 560ms ease;
+}
+
+.fade-slot {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 640ms ease, transform 640ms ease;
+}
+
+.fade-slot.is-fading {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.ritual.is-analyzing header,
+.ritual.is-analyzing .sky-controls,
+.ritual.is-analyzing .analysis-panel,
+.ritual.is-analyzing .song-output {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ritual.is-analyzing .moon-canvas {
+  margin: 14vh 0 0;
+  transform: scale(1.16);
+}
+
+.ritual.is-analyzing .star-map {
+  opacity: 0.45;
+}
+
+.ritual.is-result.is-developing .star-map {
+  opacity: 0.24;
+}
+
+.ritual.is-kiddush header,
+.ritual.is-kiddush .sky-controls,
+.ritual.is-kiddush .analysis-panel,
+.ritual.is-kiddush .song-output {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ritual.is-kiddush .moon-canvas {
+  opacity: 0.07;
+}
+
+.home-moon {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.7rem;
+  border: none;
+  background: transparent;
+  color: var(--ink-0);
+  font: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+}
+
+.ritual.is-result .home-moon {
+  opacity: 0.86;
+  pointer-events: auto;
+}
+
+.moon-preview.can-open-kiddush {
+  cursor: pointer;
+}
+
+.ritual.is-result header,
+.ritual.is-result .moon-canvas,
+.ritual.is-result .sky-controls,
+.ritual.is-result .analysis-panel {
+  display: none;
+}
+
+.ritual.is-result .song-output {
+  margin: 7vh auto 0;
+  width: min(94vw, 560px);
+  background: rgba(23, 29, 40, 0.56);
+  border: 1px solid rgba(204, 191, 171, 0.12);
+  border-radius: 8px;
+  padding: 1rem 0.9rem 1.2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ritual.is-result .song-embed {
+  min-height: 352px;
+}
+
+.ritual.is-result .descriptor {
+  display: none;
+}
+
+.ritual.is-result.is-developing .song-output::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(219, 226, 239, 0.26), rgba(145, 158, 178, 0.08));
+  animation: developFade 0.95s cubic-bezier(0.2, 0.65, 0.2, 1) forwards;
+}
+
+.ritual.is-result.is-developing .song-output > * {
+  opacity: 0.12;
+}
+
+.kiddush-view {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 460ms ease, background-color 460ms ease;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  z-index: 6;
+  padding: 4.2rem 1.2rem 1.8rem;
+  background: rgba(10, 14, 22, 0);
+}
+
+.ritual.is-kiddush .kiddush-view {
+  opacity: 1;
+  pointer-events: auto;
+  background: rgba(10, 14, 22, 0.52);
+}
+
+.kiddush-moon {
+  position: sticky;
+  top: 0.2rem;
+  margin: 0 0 0.75rem auto;
+  border: none;
+  background: transparent;
+  color: var(--ink-0);
+  font: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  opacity: 0.86;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  cursor: pointer;
+}
+
+.kiddush-text {
+  margin: 0 auto;
+  max-width: 62ch;
+  color: rgba(230, 220, 204, 0.92);
+  font-family: "Cormorant Garamond", "Garamond", "Times New Roman", serif;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.kiddush-text + .kiddush-text {
+  margin-top: 1rem;
+}
+
+.kiddush-text h3 {
+  margin: 0 0 0.45rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  font-size: 0.98rem;
+}
+
+.kiddush-text p {
+  margin: 0.26rem 0;
+  font-size: 0.92rem;
+}
+
+.kiddush-text.english {
+  max-width: 56ch;
+  text-align: left;
+  line-height: 1.72;
+}
+
+.kiddush-text.english h3 {
+  text-align: left;
+}
+
+.kiddush-text.english p {
+  margin: 0.4rem 0;
+}
+
+@keyframes moonShift {
+  0% {
+    transform: rotate(-2deg) translateY(0) scale(1);
+    opacity: 0.92;
+  }
+  45% {
+    transform: rotate(-1deg) translateY(-4px) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-2deg) translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes moonBreath {
+  0% {
+    transform: rotate(-2deg) translateY(5px) scale(0.996);
+    opacity: 0.978;
+  }
+  50% {
+    transform: rotate(-2deg) translateY(-5px) scale(1.004);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-2deg) translateY(5px) scale(0.996);
+    opacity: 0.978;
+  }
+}
+
+@keyframes developFade {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    display: block;
+  }
+
+  .ritual {
+    width: min(100vw, 560px);
+    padding: 1.15rem 0.9rem 1.8rem;
+  }
+
+  header {
+    top: 0.3rem;
+    left: 0.4rem;
+  }
+
+  .sky-controls {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    width: min(96%, 430px);
+  }
+
+  .moon-field {
+    min-width: 0;
+  }
+
+  .moon-canvas {
+    margin: -0.15rem 0 1.35rem;
+  }
+
+  .moon-preview {
+    width: min(76vw, 308px);
+  }
+
+  .analysis-panel {
+    margin: 0 0 1.4rem;
+  }
+
+  .song-embed {
+    width: 100%;
+  }
+
+  .song-embed iframe {
+    height: min(62vh, 352px);
+  }
+
+  .ritual.is-result .song-embed {
+    min-height: min(62vh, 352px);
+  }
+
+  .ritual.is-result .song-output {
+    margin-top: 1.4rem;
+    width: 100%;
+  }
+
+  .kiddush-view {
+    inset: -0.2rem 0 0;
+    padding: 3.2rem 0.9rem 1.2rem;
+  }
+
+  select {
+    padding-right: 0.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moon-preview,
+  .moon-preview.is-shifting {
+    animation: none !important;
+    transform: rotate(-2deg) translateY(0) scale(1);
+  }
+}

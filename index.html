@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Peter Himmelman — Phase &amp; Season</title>
+    <link rel="stylesheet" href="styles.css?v=8" />
+  </head>
+  <body>
+    <div class="sky"></div>
+
+    <main class="ritual" aria-live="polite">
+      <canvas id="starMap" class="star-map" aria-hidden="true"></canvas>
+      <button id="homeMoon" class="home-moon" type="button" aria-label="Return home">◑</button>
+
+      <header>
+        <h1>Peter Himmelman — Phase &amp; Season</h1>
+        <p class="subtitle">by: Isaac Himmelman</p>
+      </header>
+
+      <section class="moon-canvas" aria-hidden="true">
+        <svg id="moonPreview" class="moon-preview" viewBox="0 0 280 280" role="img" aria-label="Moon phase">
+          <defs>
+            <radialGradient id="moonBase" cx="35%" cy="30%" r="72%">
+              <stop offset="0%" stop-color="#f2e6d2" />
+              <stop offset="56%" stop-color="#ccb99b" />
+              <stop offset="100%" stop-color="#9b876f" />
+            </radialGradient>
+            <radialGradient id="moonShadowTone" cx="58%" cy="52%" r="82%">
+              <stop offset="0%" stop-color="#313845" />
+              <stop offset="100%" stop-color="#1d232e" />
+            </radialGradient>
+            <radialGradient id="moonInnerShade" cx="58%" cy="58%" r="76%">
+              <stop offset="58%" stop-color="#262c35" stop-opacity="0" />
+              <stop offset="100%" stop-color="#262c35" stop-opacity="0.3" />
+            </radialGradient>
+            <filter id="moonHalo" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="12" />
+            </filter>
+            <filter id="moonNoise" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.58" numOctaves="2" seed="11" result="noise" />
+              <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.23 0 0 0 0.1 0" />
+            </filter>
+            <mask id="moonPhaseMask">
+              <rect width="280" height="280" fill="white" />
+              <circle id="moonShadow" class="moon-shadow" cx="140" cy="140" r="108" fill="black" />
+            </mask>
+            <clipPath id="moonClip">
+              <circle cx="140" cy="140" r="108" />
+            </clipPath>
+          </defs>
+
+          <circle cx="140" cy="140" r="124" fill="rgba(214, 224, 241, 0.08)" filter="url(#moonHalo)" />
+          <circle cx="140" cy="140" r="108" fill="url(#moonShadowTone)" />
+          <g mask="url(#moonPhaseMask)">
+            <circle cx="140" cy="140" r="108" fill="url(#moonBase)" />
+            <g clip-path="url(#moonClip)" filter="url(#moonNoise)">
+              <rect x="24" y="24" width="232" height="232" fill="rgba(255, 252, 245, 0.15)" />
+            </g>
+            <ellipse cx="100" cy="106" rx="58" ry="52" fill="rgba(244, 233, 214, 0.08)" />
+            <circle cx="140" cy="140" r="108" fill="url(#moonInnerShade)" />
+          </g>
+          <circle cx="140" cy="140" r="108" fill="none" stroke="rgba(186, 172, 150, 0.2)" stroke-width="1.05" />
+        </svg>
+      </section>
+
+      <section class="sky-controls" aria-label="Sky settings">
+        <label class="moon-field">
+          <span>Moon</span>
+          <div class="moon-slider-wrap">
+            <input
+              id="moonSlider"
+              name="moon"
+              type="range"
+              min="0"
+              max="7"
+              step="1"
+              value="0"
+            />
+          </div>
+          <span id="moonLabel" class="moon-name"></span>
+        </label>
+
+        <label class="mood-field">
+          <span>Mood</span>
+          <select id="moodSelect" name="mood">
+            <option value="" selected></option>
+            <option value="alone">Alone</option>
+            <option value="with-someone">With Someone</option>
+            <option value="doubtful">Doubtful</option>
+            <option value="hopeful">Hopeful</option>
+            <option value="grateful">Grateful</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Season</span>
+          <select id="seasonSelect" name="season">
+            <option value="" selected></option>
+            <option value="winter">Winter</option>
+            <option value="spring">Spring</option>
+            <option value="summer">Summer</option>
+            <option value="autumn">Autumn</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="analysis-panel" aria-live="polite">
+        <button id="analyzeButton" class="analyze-moon" type="button" aria-label="Analyze sky">◒</button>
+        <p id="analysisStatus" class="analysis-status"></p>
+      </section>
+
+      <section class="song-output">
+        <p id="songLabel" class="song-label"></p>
+        <h2 id="songTitle" class="fade-slot"></h2>
+        <p id="songMeta" class="song-meta fade-slot"></p>
+        <p id="songLine" class="descriptor fade-slot"></p>
+        <div id="songEmbed" class="song-embed fade-slot"></div>
+      </section>
+
+      <section id="kiddushView" class="kiddush-view" aria-hidden="true">
+        <button id="kiddushReturn" class="kiddush-moon" type="button" aria-label="Return home">◑</button>
+        <article class="kiddush-text hebrew" lang="he" dir="rtl">
+          <h3>קידוש לבנה</h3>
+          <p>ברוך אתה ה׳ אלוהינו מלך העולם אשר במאמרו ברא שחקים.</p>
+          <p>חוק וזמן נתן להם שלא ישנו את תפקידם, שששים ושמחים לעשות רצון קונם.</p>
+          <p>פועלי אמת שפעולתם אמת, וללבנה אמר שתתחדש עטרת תפארת לעמוסי בטן.</p>
+          <p>שהם עתידים להתחדש כמותה ולפאר ליוצרם על שם כבוד מלכותו.</p>
+          <p>ברוך אתה ה׳ מחדש חודשים.</p>
+        </article>
+        <article class="kiddush-text english" lang="en">
+          <h3>Kiddush Levana</h3>
+          <p>Blessed are You, Lord our God, King of the universe, who by His word created the heavens.</p>
+          <p>He appointed law and time for them so they do not alter their task, rejoicing to do the will of their Maker.</p>
+          <p>To the moon He said it would renew itself as a crown of beauty for those borne from the womb,</p>
+          <p>who are destined to be renewed like it and to glorify their Creator for the honor of His kingdom.</p>
+          <p>Blessed are You, Lord, who renews the months.</p>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js?v=8" type="module"></script>
+  </body>
+</html>
